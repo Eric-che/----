@@ -1,0 +1,76 @@
+<view class="page detail-page" wx:if="{{activity}}">
+  <image class="cover" src="{{activity.coverImage}}" mode="aspectFill" />
+
+  <view class="title-row">
+    <view>
+      <view class="page-title">{{activity.title}}</view>
+      <view class="muted">{{activity.location}} · {{activity.dateRange}}</view>
+    </view>
+    <text class="tag {{activity.statusClass}}">{{activity.badgeText}}</text>
+  </view>
+
+  <view class="actions">
+    <button wx:if="{{activity.canJoin}}" class="primary-btn" bindtap="join">报名加入</button>
+    <view wx:if="{{activity.hasJoined && activity.status !== 'ended'}}" class="joined-banner">你已加入这个项目，可在“我的”查看自己的站位。</view>
+    <button wx:if="{{activity.canRequestHandoff}}" class="ghost-btn" bindtap="requestHandoff">发起交接</button>
+    <button wx:if="{{activity.canConfirmHandoff}}" class="ghost-btn" bindtap="confirmHandoff">{{activity.currentStation >= activity.stationCount ? '确认完成活动' : '确认接收'}}</button>
+    <view wx:if="{{activity.status === 'ended'}}" class="ended-banner">项目已结束，不能继续交接或加入。</view>
+  </view>
+
+  <view class="section card progress">
+    <view class="section-title">当前进度</view>
+    <view class="progress-grid">
+      <view>
+        <text class="muted">当前轮到</text>
+        <view class="strong">{{currentName}}</view>
+      </view>
+      <view>
+        <text class="muted">下一位</text>
+        <view class="strong">{{nextName}}</view>
+      </view>
+      <view>
+        <text class="muted">当前站点</text>
+        <view class="strong">第 {{activity.progressStation}} 站 / 共 {{activity.stationCount}} 站</view>
+      </view>
+      <view>
+        <text class="muted">预计交接</text>
+        <view class="strong">{{activity.nextHandoffTime}}</view>
+      </view>
+    </view>
+    <scroll-view class="queue-scroll" scroll-x="true">
+      <view class="queue">
+        <view wx:for="{{participants}}" wx:key="station" class="queue-item {{item.status}}">
+          <view class="avatar-dot">{{item.station}}</view>
+          <view class="queue-name">{{item.name}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view wx:if="{{activity.canUploadWork}}" class="section card upload">
+    <view class="section-title">上传代表作品</view>
+    <input class="input" value="{{workTitle}}" placeholder="给作品起个名字" bindinput="onWorkTitleInput" />
+    <button class="primary-btn" bindtap="uploadWork">上传 1 张代表作品</button>
+    <text class="muted helper">MVP 使用示例图片；接入云存储后这里会调用 chooseMedia 和 uploadFile。</text>
+  </view>
+
+  <view class="section">
+    <view class="section-title">作品展示</view>
+    <view wx:if="{{works.length}}" class="works-list">
+      <view wx:for="{{works}}" wx:key="id" class="work-row card" bindtap="openWork" data-id="{{item.id}}">
+        <image class="work-thumb" src="{{item.imageUrl}}" mode="aspectFill" />
+        <view class="work-info">
+          <view class="work-title">{{item.title}}</view>
+          <view class="muted">{{item.userName}} · {{item.createdAt}}</view>
+          <view class="muted">赞 {{item.likeCount}} · 评论 {{item.commentCount}}</view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty card">还没有作品。</view>
+  </view>
+
+  <view class="section card rules">
+    <view class="section-title">注意事项</view>
+    <view wx:for="{{activity.rules}}" wx:key="*this" class="rule-item">{{item}}</view>
+  </view>
+</view>

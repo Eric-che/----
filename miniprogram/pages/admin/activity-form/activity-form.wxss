@@ -1,0 +1,52 @@
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+  padding: 24rpx;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  color: #314355;
+  font-size: 26rpx;
+}
+
+.status-row {
+  display: flex;
+  gap: 12rpx;
+}
+
+.status-chip {
+  flex: 1;
+  min-height: 68rpx;
+  border: 1rpx solid #d8e7f6;
+  border-radius: 14rpx;
+  color: #60768b;
+  font-size: 24rpx;
+}
+
+.status-chip.active {
+  border-color: #1677ff;
+  background: #edf6ff;
+  color: #1677ff;
+  font-weight: 700;
+}
+
+.restart-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  padding: 22rpx;
+}
+
+.restart-title {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.restart-copy {
+  font-size: 24rpx;
+  line-height: 1.5;
+}

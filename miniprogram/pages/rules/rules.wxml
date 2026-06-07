@@ -1,0 +1,21 @@
+<view class="page rules-page">
+  <view class="page-title">规则说明</view>
+  <view class="card rules-card">
+    <view class="rule">
+      <view class="rule-title">按顺序传递</view>
+      <view class="muted">相机按照参与者队列依次交接，当前参与者完成拍摄后传递给下一位。</view>
+    </view>
+    <view class="rule">
+      <view class="rule-title">上传代表作品</view>
+      <view class="muted">每位参与者完成拍摄后上传 1 张代表作品，用于活动页公开展示。</view>
+    </view>
+    <view class="rule">
+      <view class="rule-title">双方确认交接</view>
+      <view class="muted">当前持有人发起交接，下一位确认接收后，系统更新当前站点。</view>
+    </view>
+    <view class="rule">
+      <view class="rule-title">保护设备与隐私</view>
+      <view class="muted">请保持设备完好，不上传违规或侵犯他人隐私的照片。</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,82 @@
+<view class="page admin-page">
+  <view class="admin-head">
+    <view>
+      <view class="page-title">组织者管理</view>
+      <view class="muted">管理相机漂流活动、队列和内容</view>
+    </view>
+    <button class="primary-btn create-btn" bindtap="createActivity">新建</button>
+  </view>
+
+  <view class="section metrics">
+    <view class="metric-card card">
+      <text class="metric-number">{{activities.length}}</text>
+      <text class="muted">我的活动</text>
+    </view>
+    <view class="metric-card card">
+      <text class="metric-number">{{cameras.length}}</text>
+      <text class="muted">相机设备</text>
+    </view>
+    <view class="metric-card card">
+      <text class="metric-number">{{pendingHandoffs.length}}</text>
+      <text class="muted">待处理交接</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">
+      <text>待处理交接</text>
+      <text class="muted small">{{pendingHandoffs.length}} 条</text>
+    </view>
+    <view wx:if="{{pendingHandoffs.length}}" class="handoff-list card">
+      <view wx:for="{{pendingHandoffs}}" wx:key="id" class="handoff-row" bindtap="openActivity" data-id="{{item.activityId}}">
+        <view>
+          <view class="handoff-title">{{item.activityTitle}}</view>
+          <view class="muted">{{item.fromName}} → {{item.toName}}</view>
+        </view>
+        <text class="tag green">待确认</text>
+      </view>
+    </view>
+    <view wx:else class="empty card">暂无待处理交接。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">
+      <text>活动管理</text>
+      <button class="mini-link" bindtap="toggleBatchMode">{{batchMode ? '退出多选' : '多选管理'}}</button>
+    </view>
+    <view wx:if="{{batchMode}}" class="batch-bar card">
+      <button class="ghost-btn batch-btn" bindtap="selectAll">全选</button>
+      <button class="ghost-btn batch-btn" bindtap="clearSelection">清空</button>
+      <button class="ghost-btn batch-btn" bindtap="batchRestart">批量重启</button>
+      <button class="ghost-btn batch-btn danger-btn" bindtap="batchEnd">批量结束</button>
+    </view>
+    <view wx:for="{{activities}}" wx:key="id" class="activity-card card {{item.selected ? 'selected' : ''}}" bindtap="openActivity" data-id="{{item.id}}">
+      <button wx:if="{{batchMode}}" class="select-dot {{item.selected ? 'checked' : ''}}" catchtap="toggleSelection" data-id="{{item.id}}">{{item.selected ? '✓' : ''}}</button>
+      <view>
+        <view class="activity-title">{{item.title}}</view>
+        <view class="muted">{{item.location}} · {{item.dateRange}}</view>
+        <view class="muted">已报名 {{item.participantCount || 0}} / 名额 {{item.totalStations}} · 当前第 {{item.currentStation || 0}} 站</view>
+      </view>
+      <view class="activity-actions">
+        <text class="tag {{item.statusClass}}">{{item.statusText}}</text>
+        <button class="ghost-btn small-btn" data-id="{{item.id}}" catchtap="editActivity">编辑</button>
+        <button class="ghost-btn small-btn" data-id="{{item.id}}" catchtap="manageParticipants">队列</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">相机设备</view>
+    <view class="card cameras">
+      <view wx:for="{{cameras}}" wx:key="id" class="camera-row">
+        <view>
+          <view class="camera-title">{{item.model}}</view>
+          <view class="muted">{{item.kit}}</view>
+        </view>
+        <text class="tag {{item.status === 'drifting' ? 'green' : ''}}">{{item.status === 'drifting' ? '漂流中' : '待开始'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <button class="section ghost-btn moderation-btn" bindtap="openModeration">作品与评论管理</button>
+</view>

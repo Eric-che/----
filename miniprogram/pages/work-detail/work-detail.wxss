@@ -1,0 +1,56 @@
+.work-image {
+  width: 100%;
+  height: 560rpx;
+  border-radius: 18rpx;
+  background: #eaf5ff;
+}
+
+.work-info {
+  margin-top: 18rpx;
+  padding: 24rpx;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+
+.comment-box {
+  display: grid;
+  grid-template-columns: 1fr 180rpx;
+  gap: 14rpx;
+  padding: 18rpx;
+}
+
+.comments {
+  padding: 0 24rpx;
+}
+
+.comment-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #eef4fa;
+}
+
+.comment-item:last-child {
+  border-bottom: 0;
+}
+
+.comment-user {
+  margin-bottom: 8rpx;
+  font-weight: 700;
+}
+
+.comment-content {
+  margin-bottom: 10rpx;
+  color: #314355;
+}
+
+.delete-btn {
+  color: #d93025;
+  font-size: 24rpx;
+}

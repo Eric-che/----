@@ -1,0 +1,20 @@
+<view class="page participants-page">
+  <view class="page-title">参与者队列</view>
+  <view wx:if="{{activity}}" class="muted subtitle">{{activity.title}}</view>
+
+  <view class="section card queue-card">
+    <view wx:for="{{participants}}" wx:key="userId" wx:for-index="index" class="participant-row">
+      <view class="station">{{item.station}}</view>
+      <view class="participant-main">
+        <view class="name">{{item.name}}</view>
+        <view class="muted">{{item.status}}</view>
+      </view>
+      <view class="row-actions">
+        <button class="ghost-btn mini" bindtap="moveUp" data-index="{{index}}">上移</button>
+        <button class="ghost-btn mini" bindtap="moveDown" data-index="{{index}}">下移</button>
+      </view>
+    </view>
+  </view>
+
+  <button class="section primary-btn" bindtap="saveQueue">保存队列</button>
+</view>

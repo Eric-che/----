@@ -1,0 +1,21 @@
+<view class="page moderation-page">
+  <view class="page-title">作品与评论管理</view>
+
+  <view class="section">
+    <view class="section-title">作品审核</view>
+    <view wx:for="{{works}}" wx:key="id" class="work-card card">
+      <image class="work-thumb" src="{{item.imageUrl}}" mode="aspectFill" />
+      <view class="work-main">
+        <view class="work-title">{{item.title}}</view>
+        <view class="muted">{{item.userName}} · 赞 {{item.likeCount}} · 评论 {{item.commentCount}}</view>
+        <text class="tag {{item.hidden ? 'red' : 'green'}}">{{item.hidden ? '已隐藏' : '展示中'}}</text>
+      </view>
+      <button wx:if="{{!item.hidden}}" class="ghost-btn action" bindtap="hideWork" data-id="{{item.id}}">隐藏</button>
+      <button wx:else class="ghost-btn action" bindtap="showWork" data-id="{{item.id}}">恢复</button>
+    </view>
+  </view>
+
+  <view class="section card tip">
+    评论删除能力已接入 `moderateContent` 接口；第一版页面先展示作品审核入口，评论列表可在接入云集合后按活动加载。
+  </view>
+</view>

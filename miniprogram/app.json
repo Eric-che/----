@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/activities/activities",
+    "pages/profile/profile",
+    "pages/activity-detail/activity-detail",
+    "pages/join/join",
+    "pages/work-detail/work-detail",
+    "pages/map/map",
+    "pages/rules/rules",
+    "pages/admin/index/index",
+    "pages/admin/activity-form/activity-form",
+    "pages/admin/participants/participants",
+    "pages/admin/moderation/moderation"
+  ],
+  "window": {
+    "navigationBarTitleText": "相机漂流",
+    "navigationBarBackgroundColor": "#eff7ff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6fbff"
+  },
+  "tabBar": {
+    "color": "#7a8a99",
+    "selectedColor": "#1677ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/activities/activities",
+        "text": "活动"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

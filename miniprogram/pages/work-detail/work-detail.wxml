@@ -1,0 +1,31 @@
+<view class="page work-page" wx:if="{{work}}">
+  <image class="work-image" src="{{work.imageUrl}}" mode="aspectFill" />
+  <view class="card work-info">
+    <view class="page-title">{{work.title}}</view>
+    <view class="muted">{{work.userName}} · {{work.createdAt}}</view>
+    <view class="actions">
+      <button class="ghost-btn" bindtap="toggleLike">{{work.liked ? '取消点赞' : '点赞'}} {{work.likeCount}}</button>
+      <text class="muted">评论 {{work.commentCount}}</text>
+    </view>
+  </view>
+
+  <view class="section card comment-box">
+    <input class="input" value="{{commentText}}" placeholder="留下你的评论" bindinput="onCommentInput" />
+    <button class="primary-btn" bindtap="addComment">发布评论</button>
+  </view>
+
+  <view class="section">
+    <view class="section-title">评论</view>
+    <view wx:if="{{comments.length}}" class="card comments">
+      <view wx:for="{{comments}}" wx:key="id" class="comment-item">
+        <view>
+          <view class="comment-user">{{item.userName}}</view>
+          <view class="comment-content">{{item.content}}</view>
+          <view class="muted">{{item.createdAt}}</view>
+        </view>
+        <button class="delete-btn" bindtap="deleteComment" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+    <view wx:else class="empty card">还没有评论。</view>
+  </view>
+</view>

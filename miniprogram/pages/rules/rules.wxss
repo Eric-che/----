@@ -1,0 +1,19 @@
+.rules-card {
+  margin-top: 24rpx;
+  padding: 8rpx 24rpx;
+}
+
+.rule {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #eef4fa;
+}
+
+.rule:last-child {
+  border-bottom: 0;
+}
+
+.rule-title {
+  margin-bottom: 10rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}

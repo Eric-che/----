@@ -1,0 +1,135 @@
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 24rpx;
+}
+
+.avatar {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 28rpx;
+  background: #eaf5ff;
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.nickname {
+  margin-bottom: 8rpx;
+  font-size: 36rpx;
+  font-weight: 800;
+}
+
+.organization {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+}
+
+.admin-entry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 104rpx;
+  height: 64rpx;
+  border-radius: 14rpx;
+  background: #1677ff;
+  color: #fff;
+  font-size: 26rpx;
+}
+
+.role-switch {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12rpx;
+  padding: 12rpx;
+}
+
+.role-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 68rpx;
+  border-radius: 12rpx;
+  color: #60768b;
+  font-size: 26rpx;
+}
+
+.role-chip.active {
+  background: #1677ff;
+  color: #fff;
+  font-weight: 700;
+}
+
+.notice-card {
+  padding: 8rpx 24rpx;
+}
+
+.notice-item {
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #eef4fa;
+}
+
+.notice-item:last-child {
+  border-bottom: 0;
+}
+
+.notice-title {
+  margin-bottom: 8rpx;
+  font-weight: 700;
+}
+
+.my-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 18rpx;
+  padding: 22rpx;
+}
+
+.my-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.my-title {
+  margin-bottom: 10rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.my-progress {
+  margin-top: 12rpx;
+  color: #314355;
+  font-size: 24rpx;
+}
+
+.my-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.small-btn {
+  min-height: 58rpx;
+  padding: 0 18rpx;
+  font-size: 24rpx;
+}
+
+.menu {
+  overflow: hidden;
+}
+
+.menu-item {
+  padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid #eef4fa;
+  font-size: 28rpx;
+}
+
+.menu-item:last-child {
+  border-bottom: 0;
+}

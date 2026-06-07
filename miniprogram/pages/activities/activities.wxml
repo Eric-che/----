@@ -1,0 +1,107 @@
+<view class="page activities-page">
+  <view class="page-title">活动</view>
+
+  <view class="stats-grid section">
+    <view class="stat-card card {{activeStatus === 'not_started' ? 'selected' : ''}}" bindtap="selectStatus" data-status="not_started">
+      <text class="stat-number">{{stats.not_started}}</text>
+      <text class="muted">准备开始</text>
+    </view>
+    <view class="stat-card card {{activeStatus === 'in_progress' ? 'selected' : ''}}" bindtap="selectStatus" data-status="in_progress">
+      <text class="stat-number">{{stats.in_progress}}</text>
+      <text class="muted">进行中</text>
+    </view>
+    <view class="stat-card card {{activeStatus === 'ended' ? 'selected' : ''}}" bindtap="selectStatus" data-status="ended">
+      <text class="stat-number">{{stats.ended}}</text>
+      <text class="muted">已结束</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">
+      <text>{{filterTitle}}</text>
+      <button class="mini-link" bindtap="selectStatus" data-status="">查看全部</button>
+    </view>
+    <view wx:if="{{activities.length}}" class="activity-list">
+      <view wx:for="{{activities}}" wx:key="id" class="list-card card {{focus.id === item.id ? 'focused' : ''}}" bindtap="openListDetail" data-id="{{item.id}}">
+        <image class="list-image" src="{{item.coverImage}}" mode="aspectFill" />
+        <view class="list-main">
+          <view class="list-head">
+            <text class="list-title">{{item.cameraModel}}</text>
+            <text class="tag {{item.statusClass}}">{{item.badgeText}}</text>
+          </view>
+          <view class="muted">{{item.location}} · {{item.dateRange}}</view>
+          <view class="list-foot">
+            <text>{{item.status === 'ended' ? '活动已结束' : item.status === 'in_progress' ? '当前第 ' + item.currentStation + ' 站 / 共 ' + item.stationCount + ' 站' : '已报名 ' + item.participantCount + ' / 名额 ' + item.totalStations}}</text>
+            <text class="mini-link">详情</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty card">这个状态下暂无活动。</view>
+  </view>
+
+  <view wx:if="{{focus}}" class="section progress-card card">
+    <view class="section-title">
+      <text>当前进度</text>
+      <button class="mini-link" bindtap="openDetail">查看详情</button>
+    </view>
+    <view class="progress-grid">
+      <view>
+        <text class="muted">当前轮到</text>
+        <view class="strong">{{currentName}}</view>
+      </view>
+      <view>
+        <text class="muted">当前站点</text>
+        <view class="strong">第 {{focus.currentStation || 0}} 站 / 共 {{focus.totalStations}} 站</view>
+      </view>
+      <view>
+        <text class="muted">下一位</text>
+        <view class="strong">{{nextName}}</view>
+      </view>
+      <view>
+        <text class="muted">预计交接</text>
+        <view class="strong">{{focus.nextHandoffTime}}</view>
+      </view>
+    </view>
+
+    <scroll-view class="queue-scroll" scroll-x="true">
+      <view class="queue">
+        <view wx:for="{{participants}}" wx:key="station" class="queue-item {{item.status}}">
+          <view class="avatar-dot">{{item.station}}</view>
+          <view class="queue-name">{{item.name}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">
+      <text>前面的人拍了什么</text>
+      <text class="muted small">查看全部</text>
+    </view>
+    <view wx:if="{{works.length}}" class="works-grid">
+      <view wx:for="{{works}}" wx:key="id" class="work-card card">
+        <image class="work-image" src="{{item.imageUrl}}" mode="aspectFill" bindtap="openWork" data-id="{{item.id}}" />
+        <view class="work-meta">
+          <text>{{item.title}}</text>
+          <view class="work-actions">
+            <button bindtap="toggleLike" data-id="{{item.id}}">赞 {{item.likeCount}}</button>
+            <text>评 {{item.commentCount}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty card">还没有作品，等待第一位参与者上传。</view>
+  </view>
+
+  <view class="section interaction card">
+    <view>给喜欢的作品点赞，留下你的评论</view>
+    <text class="muted">登录用户可参与作品互动</text>
+  </view>
+
+  <view class="section notes card">
+    <view class="note">请按时交接相机</view>
+    <view class="note">拍摄后上传 1 张代表作品</view>
+    <view class="note">请保持设备完好</view>
+  </view>
+</view>

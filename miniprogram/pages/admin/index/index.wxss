@@ -1,0 +1,153 @@
+.admin-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.create-btn {
+  width: 140rpx;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 8rpx;
+}
+
+.metric-number {
+  color: #1677ff;
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.activity-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+  padding: 22rpx;
+}
+
+.activity-card.selected {
+  border-color: #1677ff;
+  background: #edf6ff;
+}
+
+.mini-link {
+  color: #1677ff;
+  font-size: 24rpx;
+}
+
+.small {
+  font-size: 24rpx;
+}
+
+.handoff-list {
+  padding: 0 22rpx;
+}
+
+.handoff-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #eef4fa;
+}
+
+.handoff-row:last-child {
+  border-bottom: 0;
+}
+
+.handoff-title {
+  margin-bottom: 8rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.batch-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10rpx;
+  margin-bottom: 16rpx;
+  padding: 12rpx;
+}
+
+.batch-btn {
+  min-height: 58rpx;
+  padding: 0 8rpx;
+  font-size: 22rpx;
+}
+
+.danger-btn {
+  border-color: #ffd6d2;
+  color: #d93025;
+}
+
+.select-dot {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44rpx;
+  height: 44rpx;
+  border: 2rpx solid #bdd4ec;
+  border-radius: 22rpx;
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.select-dot.checked {
+  border-color: #1677ff;
+  background: #1677ff;
+}
+
+.activity-title,
+.camera-title {
+  margin-bottom: 8rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.activity-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12rpx;
+}
+
+.small-btn {
+  min-height: 54rpx;
+  padding: 0 18rpx;
+  font-size: 24rpx;
+}
+
+.cameras {
+  padding: 0 22rpx;
+}
+
+.camera-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #eef4fa;
+}
+
+.camera-row:last-child {
+  border-bottom: 0;
+}
+
+.moderation-btn {
+  width: 100%;
+}

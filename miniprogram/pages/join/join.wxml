@@ -1,0 +1,13 @@
+<view class="page join-page" wx:if="{{activity}}">
+  <view class="card confirm-card">
+    <image class="cover" src="{{activity.coverImage}}" mode="aspectFill" />
+    <view class="page-title">报名确认</view>
+    <view class="activity-title">{{activity.title}}</view>
+    <view class="muted">{{activity.location}} · {{activity.dateRange}}</view>
+    <view class="notice">
+      报名后你将加入该相机漂流活动的参与队列，并在“我的”页面查看自己排在第几站。
+    </view>
+    <button wx:if="{{!joined}}" class="primary-btn" bindtap="confirmJoin">确认报名</button>
+    <button wx:else class="primary-btn" bindtap="backToDetail">查看活动进度</button>
+  </view>
+</view>

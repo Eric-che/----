@@ -1,0 +1,37 @@
+.work-card {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+  padding: 16rpx;
+}
+
+.work-thumb {
+  width: 126rpx;
+  height: 126rpx;
+  border-radius: 14rpx;
+}
+
+.work-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.work-title {
+  margin-bottom: 8rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.action {
+  min-height: 58rpx;
+  padding: 0 18rpx;
+  font-size: 24rpx;
+}
+
+.tip {
+  padding: 22rpx;
+  color: #60768b;
+  font-size: 24rpx;
+  line-height: 1.6;
+}

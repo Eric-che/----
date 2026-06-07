@@ -1,0 +1,14 @@
+<view class="map-page">
+  <map class="campus-map" latitude="{{latitude}}" longitude="{{longitude}}" markers="{{markers}}" scale="15" />
+  <view class="page list-panel">
+    <view class="section-title">漂流地图</view>
+    <view class="map-tip card">当前显示活动地点 / 交接点位，不是相机实时 GPS。实时位置需要持有人授权上报。</view>
+    <view wx:for="{{activities}}" wx:key="id" class="map-card card" bindtap="openDetail" data-id="{{item.id}}">
+      <view>
+        <view class="map-title">{{item.cameraModel}}</view>
+        <view class="muted">{{item.location}} · {{item.distance}}</view>
+      </view>
+      <text class="tag {{item.badgeClass}}">{{item.badgeText}}</text>
+    </view>
+  </view>
+</view>

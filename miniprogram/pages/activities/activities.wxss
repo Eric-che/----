@@ -1,0 +1,206 @@
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22rpx 8rpx;
+}
+
+.stat-card.selected {
+  border-color: #1677ff;
+  background: #edf6ff;
+}
+
+.stat-number {
+  color: #1677ff;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.list-card {
+  display: flex;
+  gap: 18rpx;
+  padding: 16rpx;
+}
+
+.list-card.focused {
+  border-color: #1677ff;
+}
+
+.list-image {
+  width: 138rpx;
+  height: 112rpx;
+  border-radius: 12rpx;
+  background: #eaf5ff;
+}
+
+.list-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.list-head,
+.list-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.list-title {
+  overflow: hidden;
+  font-size: 28rpx;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-foot {
+  margin-top: 10rpx;
+  color: #314355;
+  font-size: 24rpx;
+}
+
+.progress-card {
+  padding: 24rpx;
+}
+
+.mini-link {
+  color: #1677ff;
+  font-size: 24rpx;
+}
+
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+  margin-top: 8rpx;
+}
+
+.strong {
+  margin-top: 6rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.queue-scroll {
+  margin-top: 24rpx;
+  white-space: nowrap;
+}
+
+.queue {
+  display: inline-flex;
+  gap: 18rpx;
+  min-width: 100%;
+}
+
+.queue-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 96rpx;
+  gap: 8rpx;
+}
+
+.avatar-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58rpx;
+  height: 58rpx;
+  border-radius: 29rpx;
+  background: #e8eef5;
+  color: #60768b;
+  font-weight: 700;
+}
+
+.queue-item.completed .avatar-dot {
+  background: #dff3e9;
+  color: #17884f;
+}
+
+.queue-item.current .avatar-dot,
+.queue-item.handoff_pending .avatar-dot {
+  background: #1677ff;
+  color: #fff;
+}
+
+.queue-name {
+  width: 96rpx;
+  overflow: hidden;
+  color: #60768b;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 22rpx;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14rpx;
+}
+
+.work-card {
+  overflow: hidden;
+}
+
+.work-image {
+  width: 100%;
+  height: 180rpx;
+  background: #eaf5ff;
+}
+
+.work-meta {
+  padding: 12rpx;
+  font-size: 22rpx;
+}
+
+.work-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8rpx;
+  color: #60768b;
+  font-size: 22rpx;
+}
+
+.work-actions button {
+  color: #1677ff;
+  font-size: 22rpx;
+}
+
+.small {
+  font-size: 24rpx;
+}
+
+.interaction,
+.notes {
+  padding: 24rpx;
+}
+
+.interaction {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.note {
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #eef4fa;
+  color: #314355;
+}
+
+.note:last-child {
+  border-bottom: 0;
+}

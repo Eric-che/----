@@ -1,0 +1,26 @@
+.confirm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  padding: 24rpx;
+}
+
+.cover {
+  width: 100%;
+  height: 300rpx;
+  border-radius: 16rpx;
+}
+
+.activity-title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.notice {
+  padding: 20rpx;
+  border-radius: 14rpx;
+  background: #edf6ff;
+  color: #314355;
+  font-size: 26rpx;
+  line-height: 1.6;
+}

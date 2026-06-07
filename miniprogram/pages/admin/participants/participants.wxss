@@ -1,0 +1,52 @@
+.subtitle {
+  margin-top: 8rpx;
+}
+
+.queue-card {
+  padding: 0 22rpx;
+}
+
+.participant-row {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #eef4fa;
+}
+
+.participant-row:last-child {
+  border-bottom: 0;
+}
+
+.station {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58rpx;
+  height: 58rpx;
+  border-radius: 29rpx;
+  background: #edf6ff;
+  color: #1677ff;
+  font-weight: 800;
+}
+
+.participant-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  margin-bottom: 6rpx;
+  font-weight: 700;
+}
+
+.row-actions {
+  display: flex;
+  gap: 10rpx;
+}
+
+.mini {
+  min-height: 54rpx;
+  padding: 0 16rpx;
+  font-size: 24rpx;
+}

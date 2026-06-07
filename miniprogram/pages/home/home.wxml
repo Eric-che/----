@@ -1,0 +1,68 @@
+<view class="page home-page">
+  <view class="hero">
+    <view>
+      <view class="page-title">相机漂流</view>
+      <view class="subtitle">和同学一起完成一场相机漂流任务</view>
+    </view>
+    <view class="bell">🔔</view>
+  </view>
+
+  <view class="search-row card">
+    <input class="search-input" value="{{keyword}}" placeholder="搜索相机 / 地点" bindinput="onKeywordInput" confirm-type="search" bindconfirm="onSearch" />
+    <button class="search-btn" bindtap="onSearch">搜索</button>
+  </view>
+
+  <view class="stats-grid section">
+    <view class="stat-card card" bindtap="openStatus" data-status="not_started">
+      <text class="stat-number">{{stats.not_started}}</text>
+      <text class="muted">准备开始</text>
+    </view>
+    <view class="stat-card card active" bindtap="openStatus" data-status="in_progress">
+      <text class="stat-number">{{stats.in_progress}}</text>
+      <text class="muted">进行中</text>
+    </view>
+    <view class="stat-card card" bindtap="openStatus" data-status="ended">
+      <text class="stat-number">{{stats.ended}}</text>
+      <text class="muted">已结束</text>
+    </view>
+  </view>
+
+  <view class="quick-grid section">
+    <button class="quick-card card" bindtap="openAvailable">
+      <text class="quick-icon">📷</text>
+      <text>可漂流相机</text>
+    </button>
+    <button class="quick-card card" bindtap="openMap">
+      <text class="quick-icon">⌖</text>
+      <text>漂流地图</text>
+    </button>
+    <button class="quick-card card" bindtap="openRules">
+      <text class="quick-icon">i</text>
+      <text>规则说明</text>
+    </button>
+  </view>
+
+  <view class="section">
+    <view class="section-title">
+      <text>推荐漂流相机</text>
+      <text class="muted small">校内附近</text>
+    </view>
+
+    <block wx:for="{{recommended}}" wx:key="id">
+      <view class="camera-card card" bindtap="openDetail" data-id="{{item.id}}">
+        <image class="camera-image" src="{{item.coverImage}}" mode="aspectFill" />
+        <view class="camera-body">
+          <view class="camera-head">
+            <text class="camera-title">{{item.cameraModel}}</text>
+            <text class="tag {{item.statusClass}}">{{item.badgeText}}</text>
+          </view>
+          <view class="muted camera-meta">{{item.location}}</view>
+          <view class="camera-foot">
+            <text>{{item.status === 'in_progress' ? '当前第 ' + item.currentStation + ' 站 / 共 ' + item.totalStations + ' 站' : item.nextHandoffTime}}</text>
+            <text class="muted">{{item.distance}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

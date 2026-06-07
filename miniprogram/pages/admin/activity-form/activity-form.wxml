@@ -1,0 +1,43 @@
+<view class="page form-page">
+  <view class="page-title">{{id ? '编辑活动' : '新建活动'}}</view>
+  <view class="section card form-card">
+    <view class="field">
+      <text>活动名称</text>
+      <input class="input" value="{{form.title}}" placeholder="Canon EOS R10 相机漂流" data-field="title" bindinput="onFieldInput" />
+    </view>
+    <view class="field">
+      <text>相机型号</text>
+      <input class="input" value="{{form.cameraModel}}" placeholder="Canon EOS R10" data-field="cameraModel" bindinput="onFieldInput" />
+    </view>
+    <view class="field">
+      <text>活动地点</text>
+      <input class="input" value="{{form.location}}" placeholder="东校区图书馆" data-field="location" bindinput="onFieldInput" />
+    </view>
+    <view class="field">
+      <text>活动时间</text>
+      <input class="input" value="{{form.dateRange}}" placeholder="06.08 - 06.15" data-field="dateRange" bindinput="onFieldInput" />
+    </view>
+    <view class="field">
+      <text>接力人数</text>
+      <input class="input" type="number" value="{{form.totalStations}}" data-field="totalStations" bindinput="onFieldInput" />
+    </view>
+    <view class="field">
+      <text>预计交接</text>
+      <input class="input" value="{{form.nextHandoffTime}}" placeholder="今天 18:00" data-field="nextHandoffTime" bindinput="onFieldInput" />
+    </view>
+    <view class="field">
+      <text>活动状态</text>
+      <view class="status-row">
+        <button class="status-chip {{form.status === 'not_started' ? 'active' : ''}}" data-status="not_started" bindtap="chooseStatus">准备开始</button>
+        <button class="status-chip {{form.status === 'in_progress' ? 'active' : ''}}" data-status="in_progress" bindtap="chooseStatus">进行中</button>
+        <button class="status-chip {{form.status === 'ended' ? 'active' : ''}}" data-status="ended" bindtap="chooseStatus">已结束</button>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{originalStatus === 'ended'}}" class="section restart-card card">
+    <view class="restart-title">重新开始这个项目</view>
+    <view class="muted restart-copy">会把当前站点重置，参与者队列恢复为待开始状态，并允许继续加入。</view>
+    <button class="ghost-btn" bindtap="restartActivity">重新开始项目</button>
+  </view>
+  <button class="section primary-btn" bindtap="submit">保存活动</button>
+</view>

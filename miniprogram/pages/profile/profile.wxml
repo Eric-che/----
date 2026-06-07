@@ -1,0 +1,52 @@
+<view class="page profile-page">
+  <view wx:if="{{user}}" class="profile-card card">
+    <image class="avatar" src="{{user.avatar}}" mode="aspectFill" />
+    <view class="profile-info">
+      <view class="nickname">{{user.nickname}}</view>
+      <view class="muted">{{user.tag}}</view>
+      <view class="muted organization">{{user.organization}}</view>
+    </view>
+    <button wx:if="{{user.role === 'organizer'}}" class="admin-entry" bindtap="openAdmin">管理</button>
+  </view>
+
+  <view wx:if="{{user}}" class="section role-switch card">
+    <button class="role-chip {{user.role === 'participant' ? 'active' : ''}}" data-role="participant" bindtap="switchRole">用户视角</button>
+    <button class="role-chip {{user.role === 'organizer' ? 'active' : ''}}" data-role="organizer" bindtap="switchRole">管理员视角</button>
+  </view>
+
+  <view class="section">
+    <view class="section-title">交接提醒</view>
+    <view wx:if="{{notifications.length}}" class="notice-card card">
+      <view wx:for="{{notifications}}" wx:key="id" class="notice-item">
+        <view class="notice-title">{{item.title}}</view>
+        <view class="muted">{{item.content}}</view>
+      </view>
+    </view>
+    <view wx:else class="empty card">暂无新的交接提醒。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">我的活动</view>
+    <block wx:for="{{activities}}" wx:key="id">
+      <view class="my-card card">
+        <view class="my-main">
+          <view class="my-title">{{item.cameraModel}}</view>
+          <view class="muted">{{item.location}}</view>
+          <view class="muted">{{item.dateRange}}</view>
+          <view class="my-progress">当前第 {{item.currentStation}} 站 / 你是第 {{item.userStation}} 位</view>
+        </view>
+        <view class="my-side">
+          <text class="tag {{item.statusClass}}">{{item.statusText}}</text>
+          <button class="ghost-btn small-btn" bindtap="openActivity" data-id="{{item.activityId}}">{{item.status === 'handoff_pending' ? '交接确认' : '查看进度'}}</button>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="section card menu">
+    <view class="menu-item" bindtap="openSettings">消息通知</view>
+    <view class="menu-item" bindtap="openSettings">个人资料</view>
+    <view class="menu-item" bindtap="openSettings">隐私设置</view>
+    <view class="menu-item danger" bindtap="openSettings">退出登录</view>
+  </view>
+</view>
